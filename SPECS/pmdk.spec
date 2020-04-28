@@ -17,15 +17,14 @@
 %define min_ndctl_ver 60.1
 
 Name:		pmdk
-Version:	1.6
-Release:	2%{?dist}
+Version:	1.6.1
+Release:	1%{?dist}
 Summary:	Persistent Memory Development Kit (former NVML)
 License:	BSD
 URL:		http://pmem.io/pmdk
 
 Source0:	https://github.com/pmem/%{name}/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Patch0:		pmdk-use-platform-python.patch
-Patch1:		pmdk-fix-dynamic-link.patch
 
 BuildRequires:	gcc
 BuildRequires:	make
@@ -673,9 +672,7 @@ a device.
 
 
 %prep
-%setup -q -n %{name}-%{version}
-%patch0 -p1
-%patch1 -p1
+%autosetup -p1 -n %{name}-%{version}
 
 %build
 # For debug build default flags may be overriden to disable compiler
@@ -725,6 +722,10 @@ cp utils/pmdk.magic %{buildroot}%{_datadir}/pmdk/
 
 
 %changelog
+* Fri Nov  1 2019 Jeff Moyer <jmoyer@redhat.com> - 1.6.1-1.el8
+- Update to pmdk bugfix relase 1.6.1.
+- Resolves: rhbz#1730675
+
 * Mon Jun 24 2019 Jeff Moyer <jmoyer@redhat.com> - 1.6-2.el8
 - Add explicit version dependencies
 - Fix up broken link line in build system
