@@ -17,7 +17,7 @@
 %define min_ndctl_ver 60.1
 
 Name:		pmdk
-Version:	1.9.2
+Version:	1.11.1
 Release:	1%{?dist}
 Summary:	Persistent Memory Development Kit (former NVML)
 License:	BSD
@@ -25,6 +25,7 @@ URL:		http://pmem.io/pmdk
 
 Source0:	https://github.com/pmem/%{name}/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Patch0:		pmdk-use-platform-python.patch
+Patch1:		Makefile-bypass-check-doc-in-check.patch
 
 BuildRequires:	gcc
 BuildRequires:	make
@@ -598,6 +599,10 @@ cp utils/pmdk.magic %{buildroot}%{_datadir}/pmdk/
 
 
 %changelog
+* Tue Jan 25 2022 Bryan Gurney <bgurney@redhat.com> - 1.11.1-1.el8
+- Update to pmdk version 1.11.1
+- Related: rhbz#2009889
+
 * Wed Jan  6 2021 Jeff Moyer <jmoyer@redhat.com> - 1.9.2-1.el8
 - Package pmdk version 1.9.2 for stream 1-fileformat-v6-rhel-8.3.1
 - libvmem is no longer packaged as part of pmdk.
