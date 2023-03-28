@@ -17,7 +17,7 @@
 %define min_ndctl_ver 60.1
 
 Name:		pmdk
-Version:	1.11.1
+Version:	1.12.1
 Release:	1%{?dist}
 Summary:	Persistent Memory Development Kit (former NVML)
 License:	BSD
@@ -29,6 +29,7 @@ Patch1:		Makefile-bypass-check-doc-in-check.patch
 
 BuildRequires:	gcc
 BuildRequires:	make
+BuildRequires:	cmake
 BuildRequires:	glibc-devel
 BuildRequires:	autoconf
 BuildRequires:	automake
@@ -599,6 +600,10 @@ cp utils/pmdk.magic %{buildroot}%{_datadir}/pmdk/
 
 
 %changelog
+* Mon Nov 21 2022 Bryan Gurney <bgurney@redhat.com> - 1.12.1-1.el8
+- Update to pmdk version 1.12.1
+- Related: rhbz#2111428
+
 * Tue Jan 25 2022 Bryan Gurney <bgurney@redhat.com> - 1.11.1-1.el8
 - Update to pmdk version 1.11.1
 - Related: rhbz#2009889
